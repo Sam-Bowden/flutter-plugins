@@ -52,6 +52,8 @@ WebView::WebView(
     return;
   }
 
+  CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+
   CreateCoreWebView2EnvironmentWithOptions(
       nullptr, user_data_folder_.c_str(), nullptr,
       Callback<ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler>(
